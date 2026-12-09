@@ -1,5 +1,7 @@
 
 GO_VERSION := $(shell cat .go-version 2>/dev/null)
+IMAGE := ghcr.io/magnodaza/mango-gerbil
+latest ?= true
 
 all: build push
 
@@ -8,17 +10,16 @@ docker-build-release:
 		echo "Error: tag is required. Usage: make docker-build-release tag=<tag>"; \
 		exit 1; \
 	fi
-	docker buildx build --platform linux/arm64,linux/amd64 -t fosrl/gerbil:latest -f Dockerfile --push .
-	docker buildx build --platform linux/arm64,linux/amd64 -t fosrl/gerbil:$(tag) -f Dockerfile --build-arg GO_VERSION=$(GO_VERSION) --push .
+	docker buildx build --platform linux/arm64,linux/amd64 -t $(IMAGE):$(tag) $(if $(filter true,$(latest)),-t $(IMAGE):latest) --build-arg GO_VERSION=$(GO_VERSION) --push .
 
 build:
-	docker build -t fosrl/gerbil:latest --build-arg GO_VERSION=$(GO_VERSION) .
+	docker build -t $(IMAGE):latest --build-arg GO_VERSION=$(GO_VERSION) .
 
 push:
-	docker push fosrl/gerbil:latest
+	docker push $(IMAGE):latest
 
 test:
-	docker run -it -p 3002:3002 -v ./config_example.json:/config/config.json --cap-add=NET_ADMIN --cap-add=SYS_MODULE gerbil --config /config/config.json
+	docker run -it -p 3002:3002 -v ./config_example.json:/config/config.json --cap-add=NET_ADMIN --cap-add=SYS_MODULE $(IMAGE):latest --config /config/config.json
 
 local: 
 	 CGO_ENABLED=0 GOOS=linux go build -o gerbil

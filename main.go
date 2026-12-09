@@ -405,7 +405,7 @@ func main() {
 		flag.StringVar(&configFile, "config", "", "Path to local configuration file")
 	}
 	if remoteConfigURL == "" {
-		flag.StringVar(&remoteConfigURL, "remoteConfig", "", "URL of the Pangolin server")
+		flag.StringVar(&remoteConfigURL, "remoteConfig", "", "URL of the Mango server")
 	}
 	if listenAddr == "" {
 		flag.StringVar(&listenAddr, "listen", "", "DEPRECATED (overridden by reachableAt): Address to listen on")

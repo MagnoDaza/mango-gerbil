@@ -19,6 +19,8 @@ RUN CGO_ENABLED=0 GOOS=linux go build -o /gerbil
 # Start a new stage from scratch
 FROM alpine:3.24 AS runner
 
+LABEL org.opencontainers.image.source="https://github.com/MagnoDaza/mango-gerbil"
+
 RUN apk add --no-cache iptables iproute2 wireguard-tools
 
 COPY --from=builder /gerbil /usr/local/bin/
