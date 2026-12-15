@@ -17,7 +17,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o /gerbil
 
 # Start a new stage from scratch
-FROM alpine:3.24 AS runner
+FROM alpine:3.25 AS runner
 
 LABEL org.opencontainers.image.source="https://github.com/MagnoDaza/mango-gerbil"
 
